@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMEY TOOLS | Precision Broaching & CNC Machining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+:root{
+  --red:#C0392B;
+  --red-dark:#96251B;
+  --red-light:#E74C3C;
+  --gold:#D4A017;
+  --black:#0A0A0A;
+  --dark:#111111;
+  --dark2:#1A1A1A;
+  --dark3:#222222;
+  --mid:#333333;
+  --muted:#666;
+  --light:#F0EDE8;
+  --white:#FFFFFF;
+  --border:rgba(255,255,255,0.07);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--red);}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;
+  background:rgba(10,10,10,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:all 0.3s;
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem;
+  letter-spacing:3px;
+  color:var(--white);
+  text-decoration:none;
+}
+.nav-logo span{color:var(--red);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  color:rgba(255,255,255,0.6);
+  text-decoration:none;
+  font-size:0.82rem;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  font-weight:500;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{
+  background:var(--red);
+  color:var(--white);
+  padding:9px 22px;
+  border-radius:2px;
+  text-decoration:none;
+  font-size:0.8rem;
+  font-weight:500;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  transition:background 0.2s;
+}
+.nav-cta:hover{background:var(--red-light);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:22px;height:2px;background:var(--white);transition:all 0.3s;}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;
+  overflow:hidden;
+  padding:120px 6% 80px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1565043666747-69f6646db940?q=80&w=1600') center/cover no-repeat;
+  filter:brightness(0.18);
+  z-index:0;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(10,10,10,0.9) 40%,rgba(192,57,43,0.08) 100%);
+  z-index:1;
+}
+/* grid lines */
+.hero-grid{
+  position:absolute;inset:0;z-index:1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-content{position:relative;z-index:2;max-width:700px;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'DM Mono',monospace;
+  font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--red);margin-bottom:24px;
+}
+.hero-eyebrow::before{content:'';width:30px;height:1px;background:var(--red);}
+h1.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(4rem,9vw,8rem);
+  line-height:0.92;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+h1.hero-title span{color:var(--red);}
+.hero-subtitle{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(1.4rem,3vw,2.2rem);
+  color:rgba(255,255,255,0.4);
+  letter-spacing:4px;
+  margin-bottom:36px;
+}
+.hero-desc{
+  font-size:1rem;color:rgba(255,255,255,0.55);
+  line-height:1.8;max-width:500px;margin-bottom:48px;
+}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--red);color:var(--white);
+  padding:14px 34px;border-radius:2px;
+  text-decoration:none;font-weight:500;
+  font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;
+  transition:all 0.25s;
+}
+.btn-primary:hover{background:var(--red-light);transform:translateY(-2px);}
+.btn-outline{
+  border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);
+  padding:14px 34px;border-radius:2px;
+  text-decoration:none;font-weight:500;
+  font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;
+  transition:all 0.25s;
+}
+.btn-outline:hover{border-color:var(--white);color:var(--white);}
+.hero-stats{
+  position:absolute;right:6%;bottom:80px;z-index:2;
+  display:flex;flex-direction:column;gap:24px;
+}
+.stat-item{text-align:right;}
+.stat-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.8rem;color:var(--white);line-height:1;
+}
+.stat-label{
+  font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);
+}
+.stat-line{
+  width:100%;height:1px;background:rgba(255,255,255,0.08);
+  margin-bottom:24px;
+}
+
+/* SECTION BASE */
+section{padding:100px 6%;}
+.section-tag{
+  font-family:'DM Mono',monospace;
+  font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--red);margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-tag::before{content:'';width:24px;height:1px;background:var(--red);}
+h2.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.4rem,5vw,4rem);
+  letter-spacing:2px;line-height:1;
+  margin-bottom:16px;
+}
+.section-title span{color:var(--red);}
+
+/* ABOUT */
+#about{background:var(--dark);}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+  margin-top:60px;
+}
+.about-text p{
+  color:rgba(255,255,255,0.55);
+  line-height:1.9;font-size:0.97rem;
+  margin-bottom:20px;
+}
+.about-detail{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;
+  margin-top:40px;
+}
+.detail-box{
+  border:1px solid var(--border);
+  padding:20px 22px;border-radius:2px;
+  background:var(--dark2);
+}
+.detail-box label{
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;display:block;
+}
+.detail-box p{font-size:0.9rem;color:var(--white);}
+.about-visual{position:relative;}
+.about-img-wrap{position:relative;}
+.about-img-wrap img{
+  width:100%;height:420px;object-fit:cover;
+  border-radius:2px;
+  filter:brightness(0.75) contrast(1.1);
+}
+.about-badge{
+  position:absolute;bottom:-24px;left:-24px;
+  background:var(--red);
+  padding:24px 28px;border-radius:2px;
+}
+.about-badge .num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.4rem;line-height:1;color:var(--white);
+}
+.about-badge .txt{
+  font-size:0.75rem;letter-spacing:1px;
+  text-transform:uppercase;color:rgba(255,255,255,0.7);
+}
+.gst-strip{
+  margin-top:50px;
+  padding:18px 24px;
+  border:1px solid rgba(192,57,43,0.3);
+  background:rgba(192,57,43,0.06);
+  border-radius:2px;
+  display:flex;align-items:center;gap:16px;
+}
+.gst-strip i{color:var(--red);font-size:1.1rem;}
+.gst-strip span{
+  font-family:'DM Mono',monospace;
+  font-size:0.8rem;letter-spacing:2px;
+  color:rgba(255,255,255,0.6);
+}
+.gst-strip strong{color:var(--white);}
+
+/* SERVICES */
+#services{background:var(--black);}
+.services-intro{
+  max-width:560px;
+  color:rgba(255,255,255,0.5);
+  line-height:1.9;font-size:0.97rem;
+  margin-top:20px;
+}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1px;margin-top:60px;
+  border:1px solid var(--border);
+  border-radius:2px;overflow:hidden;
+}
+.service-card{
+  background:var(--dark);
+  padding:40px 36px;
+  position:relative;
+  transition:background 0.3s;
+  cursor:default;
+  overflow:hidden;
+}
+.service-card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--red);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s;
+}
+.service-card:hover{background:var(--dark2);}
+.service-card:hover::after{transform:scaleX(1);}
+.svc-icon{
+  width:52px;height:52px;
+  border:1px solid var(--border);
+  border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;color:var(--red);
+  margin-bottom:28px;
+  transition:border-color 0.3s,background 0.3s;
+}
+.service-card:hover .svc-icon{
+  border-color:rgba(192,57,43,0.4);
+  background:rgba(192,57,43,0.08);
+}
+.service-card h3{
+  font-size:1.05rem;font-weight:500;
+  margin-bottom:12px;letter-spacing:0.3px;
+}
+.service-card p{
+  font-size:0.88rem;color:rgba(255,255,255,0.45);
+  line-height:1.75;
+}
+.svc-num{
+  position:absolute;top:28px;right:32px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3.5rem;color:rgba(255,255,255,0.03);
+  line-height:1;
+  transition:color 0.3s;
+}
+.service-card:hover .svc-num{color:rgba(192,57,43,0.06);}
+
+/* WHY */
+#why{background:var(--dark);}
+.why-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:start;
+  margin-top:60px;
+}
+.why-left p{
+  color:rgba(255,255,255,0.5);
+  font-size:0.97rem;line-height:1.9;
+  margin-bottom:40px;
+}
+.industries{margin-top:0;}
+.industries-title{
+  font-family:'DM Mono',monospace;
+  font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;
+}
+.industry-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{
+  padding:7px 16px;
+  border:1px solid var(--border);
+  border-radius:2px;
+  font-size:0.78rem;
+  color:rgba(255,255,255,0.5);
+  letter-spacing:0.5px;
+  transition:all 0.2s;
+}
+.tag:hover{border-color:var(--red);color:var(--white);}
+.features-list{display:flex;flex-direction:column;gap:0;}
+.feature-row{
+  display:flex;align-items:flex-start;gap:20px;
+  padding:24px 0;
+  border-bottom:1px solid var(--border);
+}
+.feature-row:first-child{border-top:1px solid var(--border);}
+.feat-icon{
+  width:40px;height:40px;flex-shrink:0;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--red);border-radius:2px;
+}
+.feat-text h4{font-size:0.95rem;font-weight:500;margin-bottom:5px;}
+.feat-text p{font-size:0.84rem;color:rgba(255,255,255,0.4);line-height:1.6;}
+
+/* GALLERY */
+#gallery{background:var(--black);}
+.gallery-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:48px;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:240px 240px;
+  gap:4px;
+  border-radius:2px;overflow:hidden;
+}
+.gallery-item{overflow:hidden;position:relative;}
+.gallery-item.tall{grid-row:span 2;}
+.gallery-item img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(0.7) contrast(1.1) saturate(0.85);
+  transition:all 0.5s;
+}
+.gallery-item:hover img{
+  filter:brightness(0.85) contrast(1.1) saturate(1);
+  transform:scale(1.04);
+}
+.gallery-item-label{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px 18px 16px;
+  background:linear-gradient(transparent,rgba(0,0,0,0.8));
+  font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;
+  color:rgba(255,255,255,0.6);
+  opacity:0;transition:opacity 0.3s;
+}
+.gallery-item:hover .gallery-item-label{opacity:1;}
+
+/* CONTACT */
+#contact{background:var(--dark);}
+.contact-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;margin-top:60px;
+}
+.contact-info{display:flex;flex-direction:column;gap:0;}
+.contact-row{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:24px 0;border-bottom:1px solid var(--border);
+}
+.contact-row:first-child{border-top:1px solid var(--border);}
+.contact-icon{
+  width:40px;height:40px;flex-shrink:0;
+  background:rgba(192,57,43,0.1);
+  border:1px solid rgba(192,57,43,0.2);
+  border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--red);font-size:0.95rem;
+}
+.contact-detail label{
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);display:block;margin-bottom:5px;
+}
+.contact-detail p{font-size:0.92rem;color:rgba(255,255,255,0.75);}
+.contact-detail a{
+  color:rgba(255,255,255,0.75);text-decoration:none;
+  transition:color 0.2s;display:block;
+}
+.contact-detail a:hover{color:var(--red);}
+
+.contact-map{
+  background:var(--dark2);
+  border:1px solid var(--border);
+  border-radius:2px;
+  overflow:hidden;
+  min-height:400px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.map-placeholder{text-align:center;}
+.map-placeholder i{font-size:3rem;color:var(--red);margin-bottom:16px;display:block;}
+.map-placeholder p{color:var(--muted);font-size:0.9rem;margin-bottom:8px;}
+.map-placeholder strong{color:rgba(255,255,255,0.7);font-size:0.95rem;}
+.map-placeholder .map-address{
+  font-size:0.85rem;color:rgba(255,255,255,0.4);
+  line-height:1.7;margin-top:10px;
+}
+.map-btn{
+  display:inline-block;margin-top:20px;
+  background:var(--red);color:var(--white);
+  padding:10px 24px;border-radius:2px;
+  text-decoration:none;font-size:0.8rem;
+  letter-spacing:1px;text-transform:uppercase;
+  transition:background 0.2s;
+}
+.map-btn:hover{background:var(--red-light);}
+
+/* FOOTER */
+footer{
+  background:var(--black);
+  border-top:1px solid var(--border);
+  padding:40px 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:20px;
+}
+.footer-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4rem;letter-spacing:3px;color:var(--white);
+}
+.footer-logo span{color:var(--red);}
+.footer-text{
+  font-size:0.8rem;color:var(--muted);letter-spacing:0.5px;
+}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--white);}
+
+/* WHATSAPP */
+.whatsapp-fab{
+  position:fixed;bottom:28px;right:28px;z-index:999;
+  width:54px;height:54px;border-radius:50%;
+  background:#25D366;color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,0.35);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.whatsapp-fab:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.5);}
+
+/* DIVIDER LINE */
+.divider{width:40px;height:2px;background:var(--red);margin:16px 0 20px;}
+
+/* SCROLL REVEAL ANIM */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.6s,transform 0.6s;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* MOBILE */
+@media(max-width:900px){
+  .about-grid,.why-grid,.contact-wrap{grid-template-columns:1fr;gap:48px;}
+  .hero-stats{display:none;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .gallery-item.tall{grid-row:auto;}
+  nav{padding:0 5%;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .about-badge{left:0;}
+}
+@media(max-width:600px){
+  section{padding:72px 5%;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .gallery-grid .gallery-item{height:220px;}
+  .about-detail{grid-template-columns:1fr;}
+  footer{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">AMEY<span>.</span>TOOLS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+919970555563" class="nav-cta">Call Now</a>
+  <div class="hamburger" onclick="document.querySelector('.nav-links').style.display='flex'; this.style.display='none'">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">MIDC Waluj, Maharashtra</div>
+    <h1 class="hero-title">AMEY<br><span>TOOLS</span></h1>
+    <p class="hero-subtitle">Precision Manufacturing</p>
+    <p class="hero-desc">Specialists in broaching, CNC & VMC machining for industries that demand accuracy, durability, and on-time delivery.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Get a Quote</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Services Offered</div>
+    </div>
+    <div class="stat-line"></div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Support Available</div>
+    </div>
+    <div class="stat-line"></div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Quality Assured</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-tag">Who We Are</div>
+    <h2 class="section-title">Built on <span>Precision</span></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>AMEY TOOLS is a precision manufacturing company based in MIDC Waluj, Chhatrapati Sambhajinagar. We specialize in all types of broaching operations, broach resharpening, CNC machining, and VMC job work.</p>
+      <p>With a commitment to engineering excellence and customer satisfaction, we serve industries that demand tight tolerances, reliable components, and on-schedule delivery.</p>
+      <p>Our facility is equipped with modern CNC and VMC machines, staffed by experienced machinists who take pride in every part they produce.</p>
+      <div class="about-detail">
+        <div class="detail-box">
+          <label>Owner</label>
+          <p>Raju M. Thakare</p>
+        </div>
+        <div class="detail-box">
+          <label>Location</label>
+          <p>MIDC Waluj, Sambhajinagar</p>
+        </div>
+        <div class="detail-box">
+          <label>State</label>
+          <p>Maharashtra, India</p>
+        </div>
+        <div class="detail-box">
+          <label>PIN</label>
+          <p>431136</p>
+        </div>
+      </div>
+      <div class="gst-strip">
+        <i class="fas fa-certificate"></i>
+        <span>GSTIN &nbsp;<strong>27AEOPT2520G1ZD</strong></span>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1565431184862-cb6f91c33a44?q=80&w=1200" alt="CNC Machining">
+        <div class="about-badge">
+          <div class="num">ISO</div>
+          <div class="txt">Quality Focused</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Our <span>Services</span></h2>
+    <p class="services-intro">From precision broaching to complex CNC machining, we offer end-to-end manufacturing services tailored to your exact specifications.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="svc-num">01</span>
+      <div class="svc-icon"><i class="fas fa-cogs"></i></div>
+      <h3>Broaching Services</h3>
+      <p>All types of internal and external broaching operations for precision components with complex profiles.</p>
+    </div>
+    <div class="service-card">
+      <span class="svc-num">02</span>
+      <div class="svc-icon"><i class="fas fa-tools"></i></div>
+      <h3>Broach Resharpening</h3>
+      <p>Professional resharpening and reconditioning of broaching tools to restore original cutting geometry and extend tool life.</p>
+    </div>
+    <div class="service-card">
+      <span class="svc-num">03</span>
+      <div class="svc-icon"><i class="fas fa-industry"></i></div>
+      <h3>CNC Machining</h3>
+      <p>High-precision CNC turning and milling for complex industrial components with tight dimensional tolerances.</p>
+    </div>
+    <div class="service-card">
+      <span class="svc-num">04</span>
+      <div class="svc-icon"><i class="fas fa-microchip"></i></div>
+      <h3>VMC Job Work</h3>
+      <p>Vertical Machining Center operations for custom production runs and precision machined parts.</p>
+    </div>
+    <div class="service-card">
+      <span class="svc-num">05</span>
+      <div class="svc-icon"><i class="fas fa-ruler-combined"></i></div>
+      <h3>Custom Manufacturing</h3>
+      <p>Machining to customer drawings and specifications. Prototypes and production quantities welcomed.</p>
+    </div>
+    <div class="service-card">
+      <span class="svc-num">06</span>
+      <div class="svc-icon"><i class="fas fa-check-double"></i></div>
+      <h3>Quality Inspection</h3>
+      <p>Thorough dimensional inspection on every component to ensure conformance to specifications before dispatch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="reveal">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">The AMEY <span>Difference</span></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-left reveal">
+      <p>We combine experienced craftsmen, modern machinery, and a relentless focus on quality to deliver components that meet the most demanding industrial requirements.</p>
+      <div class="industries">
+        <p class="industries-title">Industries We Serve</p>
+        <div class="industry-tags">
+          <span class="tag">Automobile</span>
+          <span class="tag">Engineering</span>
+          <span class="tag">Tool & Die</span>
+          <span class="tag">Heavy Machinery</span>
+          <span class="tag">Industrial Equipment</span>
+          <span class="tag">Manufacturing</span>
+        </div>
+      </div>
+    </div>
+    <div class="features-list reveal">
+      <div class="feature-row">
+        <div class="feat-icon"><i class="fas fa-crosshairs"></i></div>
+        <div class="feat-text">
+          <h4>Precision Engineering</h4>
+          <p>Advanced machining processes ensure dimensional accuracy on every component we produce.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feat-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="feat-text">
+          <h4>Quality Assurance</h4>
+          <p>Every job undergoes thorough inspection before it leaves our facility.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feat-icon"><i class="fas fa-clock"></i></div>
+        <div class="feat-text">
+          <h4>On-Time Delivery</h4>
+          <p>We honour committed timelines. Your production schedule is our priority.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feat-icon"><i class="fas fa-rupee-sign"></i></div>
+        <div class="feat-text">
+          <h4>Competitive Pricing</h4>
+          <p>Cost-effective manufacturing solutions without compromising on quality.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feat-icon"><i class="fas fa-headset"></i></div>
+        <div class="feat-text">
+          <h4>Dedicated Support</h4>
+          <p>Direct communication with the owner ensures responsive, personalised service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div>
+      <div class="section-tag">Our Work</div>
+      <h2 class="section-title">Shop <span>Floor</span></h2>
+    </div>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item tall">
+      <img src="https://imgs.search.brave.com/tO1K1Of4co9CALciKAVhW4CMPxyrjBWTNlHBxEnfdmo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/Y3JhbmtzaGFmdC5u/ZXQvd3AtY29udGVu/dC91cGxvYWRzL3Vz/Yi1zYW1wbGUtMS0x/MDI0eDY4My5qcGc" alt="CNC Machine">
+      <div class="gallery-item-label">CNC Operations</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://imgs.search.brave.com/ZyBWSPj-HIBVoCUCvW2hBk3J0kpWP8lNgMza1xpmdp4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/bWFjaGluZXNlZWtl/ci5jb20vZGF0YS9s/aXN0aW5nL2ltZy92/Z2EvbXMvODUvMTcv/MzgxNDI4Mi0wNS5q/cGc_dj0xNjkxODMx/MDIx" alt="Precision Component">
+      <div class="gallery-item-label">Precision Components</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://imgs.search.brave.com/4WdjYrkmDbcsD20cVb5kPuMI-Haj6S1sATZjrVoD89o/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/bWFjaGluZXNlZWtl/ci5jb20vZGF0YS9s/aXN0aW5nL2ltZy92/Z2EvbXMvMDkvOTAv/MjE0ODExMDctMDEu/anBnP3Y9MTc3MzI0/NjkyOQ" alt="Machining">
+      <div class="gallery-item-label">Machining</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://imgs.search.brave.com/lNhzu0uTFzKi8joSrSO86IeHOdTC2OlqvEHesqM9mrk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNjUv/ODM2LzU2MC9zbWFs/bC9pbnRlcmlvci1v/Zi1hLXNwYWNpb3Vz/LWluZHVzdHJpYWwt/d29ya3Nob3Atd2l0/aC10YWJsZXMtdG9v/bHMtYW5kLW5hdHVy/YWwtbGlnaHQtcGhv/dG8uanBn" alt="Workshop">
+      <div class="gallery-item-label">Workshop</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1611117775350-ac3950990985?q=80&w=800" alt="Quality Control">
+      <div class="gallery-item-label">Quality Control</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Contact <span>Us</span></h2>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <div class="contact-row">
+        <div class="contact-icon"><i class="fas fa-user"></i></div>
+        <div class="contact-detail">
+          <label>Owner</label>
+          <p>Raju M. Thakare</p>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+        <div class="contact-detail">
+          <label>Phone</label>
+          <a href="tel:+919970555563">+91 99705 55563</a>
+          <a href="tel:+919767409031">+91 97674 09031</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <div class="contact-detail">
+          <label>Email</label>
+          <a href="mailto:rajuthakare1976@yahoo.com">rajuthakare1976@yahoo.com</a>
+          <a href="mailto:ameytools46@gmail.com">ameytools46@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contact-detail">
+          <label>Address</label>
+          <p>Plot No. B-73/55, MIDC Waluj,<br>Chhatrapati Sambhajinagar – 431136<br>Maharashtra, India</p>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon"><i class="fas fa-certificate"></i></div>
+        <div class="contact-detail">
+          <label>GSTIN</label>
+          <p>27AEOPT2520G1ZD</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-map reveal">
+      <div class="map-placeholder">
+        <i class="fas fa-map-marker-alt"></i>
+        <p>Find us at</p>
+        <strong>MIDC Waluj Industrial Area</strong>
+        <p class="map-address">Plot No. B-73/55, MIDC Waluj<br>Chhatrapati Sambhajinagar – 431136<br>Maharashtra, India</p>
+        <a class="map-btn" href="https://maps.google.com?q=MIDC+Waluj+Chhatrapati+Sambhajinagar" target="_blank">
+          <i class="fas fa-directions"></i> Get Directions
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AMEY<span>.</span>TOOLS</div>
+  <p class="footer-text">© 2026 AMEY TOOLS. All Rights Reserved. &nbsp;·&nbsp; MIDC Waluj, Maharashtra</p>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<a class="whatsapp-fab" href="https://wa.me/919970555563" target="_blank" title="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Nav scroll effect
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  nav.style.background=window.scrollY>60?'rgba(10,10,10,0.97)':'rgba(10,10,10,0.92)';
+});
+</script>
+</body>
+</html>
